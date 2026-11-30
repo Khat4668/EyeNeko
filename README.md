@@ -4,6 +4,16 @@
 
 A small macOS menu bar app that reminds you to rest your eyes. Inspired by EyeLeo for Windows, but with a cat instead of a leopard.
 
+## Screenshots
+
+<p align="center">
+  <img src="docs/short-break.png" width="360" alt="Short break with an eye exercise">
+  <img src="docs/long-break.png" width="360" alt="Long break">
+</p>
+<p align="center">
+  <img src="docs/settings.png" width="320" alt="Settings">
+</p>
+
 ## Features
 
 - Short breaks (every 10 min by default) with an eye exercise shown by an animated cat
