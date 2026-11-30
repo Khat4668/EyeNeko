@@ -18,6 +18,7 @@ enum PrefKey {
     static let strictMode = "strictMode"
     static let idleResetMinutes = "idleResetMinutes"
     static let respectVideo = "respectVideo"
+    static let pauseDuringCalls = "pauseDuringCalls"
     static let soundEnabled = "soundEnabled"
 
     // Расписание: weekday как в Calendar - 1 воскресенье, 2 понедельник ... 7 суббота
@@ -45,6 +46,7 @@ enum Prefs {
             PrefKey.strictMode: false,
             PrefKey.idleResetMinutes: 15,
             PrefKey.respectVideo: true,
+            PrefKey.pauseDuringCalls: true,
             PrefKey.soundEnabled: true,
         ]
         for weekday in 1...7 {
@@ -76,6 +78,7 @@ enum Prefs {
     static var strictMode: Bool { defaults.bool(forKey: PrefKey.strictMode) }
     static var idleReset: TimeInterval { minutes(PrefKey.idleResetMinutes) }
     static var respectVideo: Bool { defaults.bool(forKey: PrefKey.respectVideo) }
+    static var pauseDuringCalls: Bool { defaults.bool(forKey: PrefKey.pauseDuringCalls) }
     static var soundEnabled: Bool { defaults.bool(forKey: PrefKey.soundEnabled) }
 
     /// Работает ли приложение в этот момент по расписанию

@@ -19,6 +19,7 @@ struct SettingsView: View {
     @AppStorage(PrefKey.strictMode) private var strictMode = false
     @AppStorage(PrefKey.idleResetMinutes) private var idleResetMinutes = 15
     @AppStorage(PrefKey.respectVideo) private var respectVideo = true
+    @AppStorage(PrefKey.pauseDuringCalls) private var pauseDuringCalls = true
     @AppStorage(PrefKey.soundEnabled) private var soundEnabled = true
 
     @State private var launchAtLogin = SMAppService.mainApp.status == .enabled
@@ -55,6 +56,12 @@ struct SettingsView: View {
                 Toggle("Строгий режим", isOn: $strictMode)
             } footer: {
                 Text("Перерыв нельзя пропустить или отложить.")
+            }
+
+            Section {
+                Toggle("Не начинать перерыв во время созвона", isOn: $pauseDuringCalls)
+            } footer: {
+                Text("Пока какое-то приложение использует микрофон, перерыв ждет и начнется после звонка.")
             }
 
             Section {

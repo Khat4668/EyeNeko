@@ -11,6 +11,7 @@ enum SchedulerStatus {
     case paused
     case offSchedule
     case away
+    case inCall
     case onBreak
 }
 
@@ -171,6 +172,18 @@ final class BreakScheduler {
     }
 
     private func checkBreaks() {
+        let longDue = Prefs.longEnabled && workedSinceLong >= Prefs.longInterval
+        let shortDue = Prefs.shortEnabled && workedSinceShort >= Prefs.shortInterval
+        let warningDue = Prefs.longEnabled && Prefs.warningEnabled && !warningShown
+            && Prefs.longInterval - workedSinceLong <= Prefs.warningLead
+
+        // Во время созвона перерыв ждет. Начнется сразу, как микрофон освободится
+        if (longDue || shortDue || warningDue) && Prefs.pauseDuringCalls && CallMonitor.isMicrophoneInUse() {
+            status = .inCall
+            presenter.hideWarning()
+            return
+        }
+
         if Prefs.longEnabled {
             let untilLong = Prefs.longInterval - workedSinceLong
             if untilLong <= 0 {
@@ -245,6 +258,8 @@ final class BreakScheduler {
             return "Сейчас вне расписания"
         case .away:
             return "Ты отошел, таймер стоит"
+        case .inCall:
+            return "Созвон, перерыв подождет"
         case .onBreak:
             return "Перерыв"
         case .working:

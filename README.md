@@ -1,3 +1,5 @@
+<p align="center"><img src="docs/icon.png" width="160" alt="EyeNeko icon"></p>
+
 # EyeNeko
 
 A small macOS menu bar app that reminds you to rest your eyes. Inspired by EyeLeo for Windows, but with a cat instead of a leopard.
@@ -9,6 +11,7 @@ A small macOS menu bar app that reminds you to rest your eyes. Inspired by EyeLe
 - Heads-up before a long break, with an option to postpone
 - Strict mode: breaks can't be skipped or postponed
 - Idle detection: if you're away from the keyboard for 15 minutes, that counts as a long break. Video and calls don't count as being away
+- Doesn't interrupt calls: while an app uses the microphone, the break waits until the call ends
 - Weekly schedule: choose days and hours when EyeNeko is active
 - Quick pause from the menu: 1 hour, 3 hours, until tomorrow, or until you turn it back on
 - Launch at login
