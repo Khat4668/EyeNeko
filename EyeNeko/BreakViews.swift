@@ -69,10 +69,10 @@ struct BreakCard: View {
             if session.canPostpone || session.canSkip {
                 HStack(spacing: 12) {
                     if session.canPostpone {
-                        Button("Отложить на \(session.postponeMinutes) мин", action: onPostpone)
+                        Button("Postpone \(session.postponeMinutes) min", action: onPostpone)
                     }
                     if session.canSkip {
-                        Button("Пропустить", action: onSkip)
+                        Button("Skip", action: onSkip)
                     }
                 }
                 .controlSize(.large)
@@ -101,7 +101,7 @@ struct BreakCard: View {
     private var timeText: String {
         let total = max(0, Int(session.remaining))
         if session.kind == .short {
-            return "\(total) сек"
+            return String(localized: "\(total) sec")
         }
         return String(format: "%d:%02d", total / 60, total % 60)
     }
@@ -120,16 +120,16 @@ struct WarningView: View {
                 .frame(width: 60, height: 60)
 
             VStack(alignment: .leading, spacing: 6) {
-                Text("Скоро длинный перерыв")
+                Text("Long break soon")
                     .font(.headline)
-                Text("Через \(Int(scheduler.secondsUntilLong)) сек")
+                Text("In \(Int(scheduler.secondsUntilLong)) sec")
                     .monospacedDigit()
                     .foregroundStyle(.secondary)
                 HStack {
                     if canPostpone {
-                        Button("Отложить на \(Prefs.postponeMinutes) мин", action: onPostpone)
+                        Button("Postpone \(Prefs.postponeMinutes) min", action: onPostpone)
                     }
-                    Button("Начать сейчас", action: onStartNow)
+                    Button("Start now", action: onStartNow)
                 }
                 .controlSize(.small)
             }

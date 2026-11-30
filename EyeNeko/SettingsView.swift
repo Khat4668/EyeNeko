@@ -30,68 +30,68 @@ struct SettingsView: View {
 
     var body: some View {
         Form {
-            Section("Короткие перерывы") {
-                Toggle("Включены", isOn: $shortEnabled)
-                Stepper("Каждые \(shortIntervalMinutes) мин", value: $shortIntervalMinutes, in: 1...60)
-                Stepper("Длительность \(shortDurationSeconds) сек", value: $shortDurationSeconds, in: 5...120, step: 5)
-                Stepper("Откладывать на \(shortPostponeMinutes) мин", value: $shortPostponeMinutes, in: 1...10)
-                Button("Проверить короткий перерыв") {
+            Section("Short breaks") {
+                Toggle("Enabled", isOn: $shortEnabled)
+                Stepper("Every \(shortIntervalMinutes) min", value: $shortIntervalMinutes, in: 1...60)
+                Stepper("Duration \(shortDurationSeconds) sec", value: $shortDurationSeconds, in: 5...120, step: 5)
+                Stepper("Postpone for \(shortPostponeMinutes) min", value: $shortPostponeMinutes, in: 1...10)
+                Button("Test short break") {
                     BreakScheduler.shared.startNow(.short)
                 }
             }
 
-            Section("Длинные перерывы") {
-                Toggle("Включены", isOn: $longEnabled)
-                Stepper("Каждые \(longIntervalMinutes) мин", value: $longIntervalMinutes, in: 10...240, step: 5)
-                Stepper("Длительность \(longDurationMinutes) мин", value: $longDurationMinutes, in: 1...30)
-                Toggle("Предупреждать заранее", isOn: $warningEnabled)
-                Stepper("За \(warningSeconds) сек", value: $warningSeconds, in: 10...300, step: 10)
+            Section("Long breaks") {
+                Toggle("Enabled", isOn: $longEnabled)
+                Stepper("Every \(longIntervalMinutes) min", value: $longIntervalMinutes, in: 10...240, step: 5)
+                Stepper("Duration \(longDurationMinutes) min", value: $longDurationMinutes, in: 1...30)
+                Toggle("Warn in advance", isOn: $warningEnabled)
+                Stepper("\(warningSeconds) sec before", value: $warningSeconds, in: 10...300, step: 10)
                     .disabled(!warningEnabled)
-                Stepper("Откладывать на \(postponeMinutes) мин", value: $postponeMinutes, in: 1...30)
-                Button("Проверить длинный перерыв") {
+                Stepper("Postpone for \(postponeMinutes) min", value: $postponeMinutes, in: 1...30)
+                Button("Test long break") {
                     BreakScheduler.shared.startNow(.long)
                 }
             }
 
             Section {
-                Toggle("Строгий режим", isOn: $strictMode)
+                Toggle("Strict mode", isOn: $strictMode)
             } footer: {
-                Text("Перерыв нельзя пропустить или отложить.")
+                Text("Breaks can't be skipped or postponed.")
             }
 
             Section {
-                Toggle("Не начинать перерыв во время созвона", isOn: $pauseDuringCalls)
+                Toggle("Don't start a break during a call", isOn: $pauseDuringCalls)
             } footer: {
-                Text("Пока какое-то приложение использует микрофон, перерыв ждет и начнется после звонка.")
+                Text("While an app is using the microphone, the break waits and starts after the call.")
             }
 
             Section {
-                Stepper("Считать перерывом через \(idleResetMinutes) мин", value: $idleResetMinutes, in: 5...60)
-                Toggle("Видео и созвоны - не перерыв", isOn: $respectVideo)
+                Stepper("Count as a break after \(idleResetMinutes) min", value: $idleResetMinutes, in: 5...60)
+                Toggle("Videos and calls don't count as away", isOn: $respectVideo)
             } header: {
-                Text("Когда ты не за компом")
+                Text("When you're away")
             } footer: {
-                Text("Если столько времени не трогать мышь и клавиатуру, таймеры начнутся заново.")
+                Text("If you don't touch the mouse or keyboard for this long, the timers start over.")
             }
 
-            Section("Расписание") {
+            Section("Schedule") {
                 ForEach(weekdayOrder, id: \.self) { weekday in
                     DayScheduleRow(weekday: weekday)
                 }
             }
 
             Section {
-                Toggle("Звук в конце перерыва", isOn: $soundEnabled)
-                Toggle("Запускать при входе в систему", isOn: $launchAtLogin)
+                Toggle("Sound at the end of a break", isOn: $soundEnabled)
+                Toggle("Open at login", isOn: $launchAtLogin)
                     .onChange(of: launchAtLogin) { _, newValue in
                         LoginItem.setEnabled(newValue)
                         refreshLoginStatus()
                     }
             } header: {
-                Text("Прочее")
+                Text("Other")
             } footer: {
                 if loginNeedsApproval {
-                    Text("Разреши EyeNeko в Системных настройках: Основные - Объекты входа.")
+                    Text("Allow EyeNeko in System Settings: General - Login Items.")
                         .foregroundStyle(.orange)
                 }
             }
@@ -133,7 +133,7 @@ struct DayScheduleRow: View {
         VStack(alignment: .leading, spacing: 4) {
             row
             if enabled && endHour <= startHour {
-                Text("Конец раньше начала - в этот день перерывов не будет")
+                Text("End is before start - no breaks on this day")
                     .font(.caption)
                     .foregroundStyle(.orange)
             }
@@ -144,7 +144,7 @@ struct DayScheduleRow: View {
         HStack {
             Toggle(Self.dayName(weekday), isOn: $enabled)
             Spacer()
-            Picker("С", selection: $startHour) {
+            Picker("From", selection: $startHour) {
                 ForEach(0..<24, id: \.self) { hour in
                     Text("\(hour):00").tag(hour)
                 }
@@ -153,7 +153,7 @@ struct DayScheduleRow: View {
             .frame(width: 80)
             .disabled(!enabled)
             Text("-")
-            Picker("До", selection: $endHour) {
+            Picker("To", selection: $endHour) {
                 ForEach(1...24, id: \.self) { hour in
                     Text("\(hour):00").tag(hour)
                 }
@@ -165,8 +165,9 @@ struct DayScheduleRow: View {
     }
 
     static func dayName(_ weekday: Int) -> String {
-        let names = ["Воскресенье", "Понедельник", "Вторник", "Среда", "Четверг", "Пятница", "Суббота"]
-        return names[weekday - 1]
+        // Названия дней берем у системы - они сами переводятся на язык macOS
+        let name = Calendar.current.standaloneWeekdaySymbols[weekday - 1]
+        return name.prefix(1).uppercased() + name.dropFirst()
     }
 }
 
@@ -179,7 +180,7 @@ enum LoginItem {
                 try SMAppService.mainApp.unregister()
             }
         } catch {
-            print("Не получилось изменить автозапуск: \(error)")
+            print("Could not change launch at login: \(error)")
         }
     }
 }

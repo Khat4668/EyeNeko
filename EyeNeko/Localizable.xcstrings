@@ -1,0 +1,742 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "%lld sec": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld сек"
+          }
+        }
+      }
+    },
+    "%lld sec before": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "За %lld сек"
+          }
+        }
+      }
+    },
+    "Allow EyeNeko in System Settings: General - Login Items.": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Разреши EyeNeko в Системных настройках: Основные - Объекты входа."
+          }
+        }
+      }
+    },
+    "Blink": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Поморгай"
+          }
+        }
+      }
+    },
+    "Blink quickly and lightly.": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Часто и легко поморгай."
+          }
+        }
+      }
+    },
+    "Breaks are off": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Перерывы выключены"
+          }
+        }
+      }
+    },
+    "Breaks can't be skipped or postponed.": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Перерыв нельзя пропустить или отложить."
+          }
+        }
+      }
+    },
+    "Circles": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Круги"
+          }
+        }
+      }
+    },
+    "Close your eyes": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Закрой глаза"
+          }
+        }
+      }
+    },
+    "Close your eyes and relax.": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Закрой глаза и расслабься."
+          }
+        }
+      }
+    },
+    "Count as a break after %lld min": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Считать перерывом через %lld мин"
+          }
+        }
+      }
+    },
+    "Diagonals": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "По диагонали"
+          }
+        }
+      }
+    },
+    "Don't start a break during a call": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Не начинать перерыв во время созвона"
+          }
+        }
+      }
+    },
+    "Draw big circles with your eyes.": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Рисуй глазами большие круги."
+          }
+        }
+      }
+    },
+    "Duration %lld min": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Длительность %lld мин"
+          }
+        }
+      }
+    },
+    "Duration %lld sec": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Длительность %lld сек"
+          }
+        }
+      }
+    },
+    "Enabled": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Включены"
+          }
+        }
+      }
+    },
+    "End is before start - no breaks on this day": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Конец раньше начала - в этот день перерывов не будет"
+          }
+        }
+      }
+    },
+    "Every %lld min": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Каждые %lld мин"
+          }
+        }
+      }
+    },
+    "EyeNeko Settings": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Настройки EyeNeko"
+          }
+        }
+      }
+    },
+    "For 1 hour": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "На 1 час"
+          }
+        }
+      }
+    },
+    "For 3 hours": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "На 3 часа"
+          }
+        }
+      }
+    },
+    "From": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "С"
+          }
+        }
+      }
+    },
+    "If you don't touch the mouse or keyboard for this long, the timers start over.": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Если столько времени не трогать мышь и клавиатуру, таймеры начнутся заново."
+          }
+        }
+      }
+    },
+    "In %lld sec": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Через %lld сек"
+          }
+        }
+      }
+    },
+    "Left and right": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Влево-вправо"
+          }
+        }
+      }
+    },
+    "Long break": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Длинный перерыв"
+          }
+        }
+      }
+    },
+    "Long break now": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Длинный перерыв сейчас"
+          }
+        }
+      }
+    },
+    "Long break soon": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Скоро длинный перерыв"
+          }
+        }
+      }
+    },
+    "Long breaks": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Длинные перерывы"
+          }
+        }
+      }
+    },
+    "Look at your fingertip near your nose, then at the farthest corner of the room. Switch back and forth.": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Посмотри на кончик пальца у носа, потом на самый дальний угол комнаты. Меняй по очереди."
+          }
+        }
+      }
+    },
+    "Look up, then down. Keep your head still.": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Смотри вверх, потом вниз. Голова на месте."
+          }
+        }
+      }
+    },
+    "Move your gaze from one corner to the opposite one.": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Переводи взгляд из одного угла в другой."
+          }
+        }
+      }
+    },
+    "Near and far": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Близко-далеко"
+          }
+        }
+      }
+    },
+    "Next break: %@": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Перерыв: %@"
+          }
+        }
+      }
+    },
+    "On a break": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Перерыв"
+          }
+        }
+      }
+    },
+    "On a call, the break will wait": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Созвон, перерыв подождет"
+          }
+        }
+      }
+    },
+    "Open at login": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Запускать при входе в систему"
+          }
+        }
+      }
+    },
+    "Other": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Прочее"
+          }
+        }
+      }
+    },
+    "Outside your schedule": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сейчас вне расписания"
+          }
+        }
+      }
+    },
+    "Pause": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Пауза"
+          }
+        }
+      }
+    },
+    "Paused until %@": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Пауза до %@"
+          }
+        }
+      }
+    },
+    "Paused until tomorrow": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Пауза до завтра"
+          }
+        }
+      }
+    },
+    "Paused until you turn it back on": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Пауза, пока не включишь"
+          }
+        }
+      }
+    },
+    "Postpone %lld min": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Отложить на %lld мин"
+          }
+        }
+      }
+    },
+    "Postpone for %lld min": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Откладывать на %lld мин"
+          }
+        }
+      }
+    },
+    "Quit EyeNeko": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Выйти из EyeNeko"
+          }
+        }
+      }
+    },
+    "Resume": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Возобновить"
+          }
+        }
+      }
+    },
+    "Schedule": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Расписание"
+          }
+        }
+      }
+    },
+    "Settings…": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Настройки…"
+          }
+        }
+      }
+    },
+    "Short break now": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Короткий перерыв сейчас"
+          }
+        }
+      }
+    },
+    "Short breaks": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Короткие перерывы"
+          }
+        }
+      }
+    },
+    "Skip": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Пропустить"
+          }
+        }
+      }
+    },
+    "Slowly move your eyes left and right, following the cat. Keep your head still.": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Медленно води глазами влево и вправо вслед за котиком. Голову не поворачивай."
+          }
+        }
+      }
+    },
+    "Sound at the end of a break": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Звук в конце перерыва"
+          }
+        }
+      }
+    },
+    "Squeeze": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Зажмурься"
+          }
+        }
+      }
+    },
+    "Squeeze your eyes shut for a couple of seconds, then open them. Repeat.": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Крепко зажмурься на пару секунд, потом открой глаза. Повтори."
+          }
+        }
+      }
+    },
+    "Stand up, walk around, stretch and let your eyes rest.": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Встань, пройдись, разомнись и дай глазам отдохнуть."
+          }
+        }
+      }
+    },
+    "Start now": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Начать сейчас"
+          }
+        }
+      }
+    },
+    "Strict mode": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Строгий режим"
+          }
+        }
+      }
+    },
+    "Test long break": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Проверить длинный перерыв"
+          }
+        }
+      }
+    },
+    "Test short break": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Проверить короткий перерыв"
+          }
+        }
+      }
+    },
+    "To": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "До"
+          }
+        }
+      }
+    },
+    "Until I turn it back on": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Пока не включу"
+          }
+        }
+      }
+    },
+    "Until tomorrow": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "До завтра"
+          }
+        }
+      }
+    },
+    "Up and down": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Вверх-вниз"
+          }
+        }
+      }
+    },
+    "Videos and calls don't count as away": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Видео и созвоны - не перерыв"
+          }
+        }
+      }
+    },
+    "Warn in advance": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Предупреждать заранее"
+          }
+        }
+      }
+    },
+    "When you're away": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Когда ты не за компом"
+          }
+        }
+      }
+    },
+    "While an app is using the microphone, the break waits and starts after the call.": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Пока какое-то приложение использует микрофон, перерыв ждет и начнется после звонка."
+          }
+        }
+      }
+    },
+    "You're away, timer paused": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ты отошел, таймер стоит"
+          }
+        }
+      }
+    },
+    "long in %lld min": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "длинный через %lld мин"
+          }
+        }
+      }
+    },
+    "short in %lld min": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "короткий через %lld мин"
+          }
+        }
+      }
+    },
+    "%lld:00": {
+      "shouldTranslate": false
+    },
+    "-": {
+      "shouldTranslate": false
+    }
+  },
+  "version": "1.0"
+}

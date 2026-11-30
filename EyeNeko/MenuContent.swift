@@ -11,31 +11,31 @@ struct MenuContent: View {
 
         Divider()
 
-        Button("Короткий перерыв сейчас") {
+        Button("Short break now") {
             scheduler.startNow(.short)
         }
-        Button("Длинный перерыв сейчас") {
+        Button("Long break now") {
             scheduler.startNow(.long)
         }
 
         Divider()
 
         if scheduler.isPaused {
-            Button("Возобновить") {
+            Button("Resume") {
                 scheduler.resume()
             }
         } else {
-            Menu("Пауза") {
-                Button("На 1 час") {
+            Menu("Pause") {
+                Button("For 1 hour") {
                     scheduler.pause(for: 3600)
                 }
-                Button("На 3 часа") {
+                Button("For 3 hours") {
                     scheduler.pause(for: 3 * 3600)
                 }
-                Button("До завтра") {
+                Button("Until tomorrow") {
                     scheduler.pauseUntilTomorrow()
                 }
-                Button("Пока не включу") {
+                Button("Until I turn it back on") {
                     scheduler.pauseIndefinitely()
                 }
             }
@@ -43,12 +43,12 @@ struct MenuContent: View {
 
         Divider()
 
-        Button("Настройки...") {
+        Button("Settings…") {
             SettingsWindow.shared.show()
         }
         .keyboardShortcut(",")
 
-        Button("Выйти из EyeNeko") {
+        Button("Quit EyeNeko") {
             NSApp.terminate(nil)
         }
         .keyboardShortcut("q")

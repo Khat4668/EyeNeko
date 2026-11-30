@@ -14,7 +14,7 @@ final class SettingsWindow {
         if window == nil {
             let hosting = NSHostingController(rootView: SettingsView())
             let newWindow = NSWindow(contentViewController: hosting)
-            newWindow.title = "Настройки EyeNeko"
+            newWindow.title = String(localized: "EyeNeko Settings")
             newWindow.styleMask = [.titled, .closable, .miniaturizable]
             newWindow.isReleasedWhenClosed = false
             newWindow.center()

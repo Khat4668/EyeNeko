@@ -250,36 +250,39 @@ final class BreakScheduler {
         case .paused:
             if let until = pausedUntil {
                 if Calendar.current.isDateInToday(until) {
-                    return "Пауза до " + until.formatted(date: .omitted, time: .shortened)
+                    let time = until.formatted(date: .omitted, time: .shortened)
+                    return String(localized: "Paused until \(time)")
                 }
-                return "Пауза до завтра"
+                return String(localized: "Paused until tomorrow")
             }
-            return "Пауза, пока не включишь"
+            return String(localized: "Paused until you turn it back on")
         case .offSchedule:
-            return "Сейчас вне расписания"
+            return String(localized: "Outside your schedule")
         case .away:
-            return "Ты отошел, таймер стоит"
+            return String(localized: "You're away, timer paused")
         case .inCall:
-            return "Созвон, перерыв подождет"
+            return String(localized: "On a call, the break will wait")
         case .onBreak:
-            return "Перерыв"
+            return String(localized: "On a break")
         case .working:
             var parts: [String] = []
             if Prefs.shortEnabled {
-                parts.append("короткий через " + Self.minutesText(secondsUntilShort))
+                let minutes = Self.roundedMinutes(secondsUntilShort)
+                parts.append(String(localized: "short in \(minutes) min"))
             }
             if Prefs.longEnabled {
-                parts.append("длинный через " + Self.minutesText(secondsUntilLong))
+                let minutes = Self.roundedMinutes(secondsUntilLong)
+                parts.append(String(localized: "long in \(minutes) min"))
             }
             if parts.isEmpty {
-                return "Перерывы выключены"
+                return String(localized: "Breaks are off")
             }
-            return "Перерыв: " + parts.joined(separator: ", ")
+            let list = parts.joined(separator: ", ")
+            return String(localized: "Next break: \(list)")
         }
     }
 
-    private static func minutesText(_ seconds: TimeInterval) -> String {
-        let minutes = max(1, Int((seconds / 60).rounded(.up)))
-        return "\(minutes) мин"
+    private static func roundedMinutes(_ seconds: TimeInterval) -> Int {
+        return max(1, Int((seconds / 60).rounded(.up)))
     }
 }

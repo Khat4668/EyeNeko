@@ -25,24 +25,21 @@ A small macOS menu bar app that reminds you to rest your eyes. Inspired by EyeLe
 - Weekly schedule: choose days and hours when EyeNeko is active
 - Quick pause from the menu: 1 hour, 3 hours, until tomorrow, or until you turn it back on
 - Launch at login
-- Russian UI
+- English and Russian UI (follows your macOS language)
 
-## Requirements
+## Download
 
-macOS 14 or later.
+1. Grab `EyeNeko.zip` from the [latest release](../../releases/latest) and unzip it
+2. Move `EyeNeko.app` to the Applications folder
+3. Open it. macOS will block the first launch because the app isn't signed with an Apple Developer ID: go to System Settings → Privacy & Security and click "Open Anyway"
 
-## Build
+The app lives in the menu bar (cat icon) and has no Dock icon. Turn on "Open at login" in Settings to keep it running.
 
-1. Open `EyeNeko.xcodeproj` in Xcode
-2. Press Run (Cmd+R)
+Requires macOS 14 or later.
 
-The app lives in the menu bar (cat icon) and has no Dock icon.
+## Build from source
 
-To keep it permanently, use Product → Archive → Distribute App → Copy App, and move `EyeNeko.app` to `/Applications`.
-
-## Note on unsigned builds
-
-EyeNeko isn't signed with an Apple Developer ID. If you download a prebuilt copy, macOS will block it on first launch. Open System Settings → Privacy & Security and click "Open Anyway".
+Open `EyeNeko.xcodeproj` in Xcode and press Run (Cmd+R).
 
 ## Credits
 

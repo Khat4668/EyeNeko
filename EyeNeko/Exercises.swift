@@ -22,19 +22,19 @@ nonisolated struct Exercise {
 extension Exercise {
     /// Упражнения для коротких перерывов, показываются по кругу
     static let shortList: [Exercise] = [
-        Exercise(title: "Влево-вправо", hint: "Медленно води глазами влево и вправо вслед за котиком. Голову не поворачивай.", motion: .leftRight),
-        Exercise(title: "Вверх-вниз", hint: "Смотри вверх, потом вниз. Голова на месте.", motion: .upDown),
-        Exercise(title: "Круги", hint: "Рисуй глазами большие круги.", motion: .circle),
-        Exercise(title: "По диагонали", hint: "Переводи взгляд из одного угла в другой.", motion: .diagonal),
-        Exercise(title: "Поморгай", hint: "Часто и легко поморгай.", motion: .blink),
-        Exercise(title: "Закрой глаза", hint: "Закрой глаза и расслабься.", motion: .closed),
-        Exercise(title: "Посмотри вдаль", hint: "Найди в окне что-нибудь далекое и смотри на него.", motion: .far),
-        Exercise(title: "Зажмурься", hint: "Крепко зажмурься на пару секунд, потом открой глаза. Повтори.", motion: .squeeze),
+        Exercise(title: String(localized: "Left and right"), hint: String(localized: "Slowly move your eyes left and right, following the cat. Keep your head still."), motion: .leftRight),
+        Exercise(title: String(localized: "Up and down"), hint: String(localized: "Look up, then down. Keep your head still."), motion: .upDown),
+        Exercise(title: String(localized: "Circles"), hint: String(localized: "Draw big circles with your eyes."), motion: .circle),
+        Exercise(title: String(localized: "Diagonals"), hint: String(localized: "Move your gaze from one corner to the opposite one."), motion: .diagonal),
+        Exercise(title: String(localized: "Blink"), hint: String(localized: "Blink quickly and lightly."), motion: .blink),
+        Exercise(title: String(localized: "Close your eyes"), hint: String(localized: "Close your eyes and relax."), motion: .closed),
+        Exercise(title: String(localized: "Near and far"), hint: String(localized: "Look at your fingertip near your nose, then at the farthest corner of the room. Switch back and forth."), motion: .far),
+        Exercise(title: String(localized: "Squeeze"), hint: String(localized: "Squeeze your eyes shut for a couple of seconds, then open them. Repeat."), motion: .squeeze),
     ]
 
     static let longBreak = Exercise(
-        title: "Длинный перерыв",
-        hint: "Встань, пройдись, разомнись и дай глазам отдохнуть.",
+        title: String(localized: "Long break"),
+        hint: String(localized: "Stand up, walk around, stretch and let your eyes rest."),
         motion: .sleep
     )
 }
