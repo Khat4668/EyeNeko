@@ -250,7 +250,7 @@ final class BreakScheduler {
         case .paused:
             if let until = pausedUntil {
                 if Calendar.current.isDateInToday(until) {
-                    return "Пауза до " + Self.timeFormatter.string(from: until)
+                    return "Пауза до " + until.formatted(date: .omitted, time: .shortened)
                 }
                 return "Пауза до завтра"
             }
@@ -277,12 +277,6 @@ final class BreakScheduler {
             return "Перерыв: " + parts.joined(separator: ", ")
         }
     }
-
-    private static let timeFormatter: DateFormatter = {
-        let formatter = DateFormatter()
-        formatter.dateFormat = "HH:mm"
-        return formatter
-    }()
 
     private static func minutesText(_ seconds: TimeInterval) -> String {
         let minutes = max(1, Int((seconds / 60).rounded(.up)))

@@ -23,6 +23,7 @@ struct SettingsView: View {
     @AppStorage(PrefKey.soundEnabled) private var soundEnabled = true
 
     @State private var launchAtLogin = SMAppService.mainApp.status == .enabled
+    @State private var loginNeedsApproval = SMAppService.mainApp.status == .requiresApproval
 
     /// Понедельник первым
     private let weekdayOrder = [2, 3, 4, 5, 6, 7, 1]
@@ -79,16 +80,37 @@ struct SettingsView: View {
                 }
             }
 
-            Section("Прочее") {
+            Section {
                 Toggle("Звук в конце перерыва", isOn: $soundEnabled)
                 Toggle("Запускать при входе в систему", isOn: $launchAtLogin)
                     .onChange(of: launchAtLogin) { _, newValue in
                         LoginItem.setEnabled(newValue)
+                        refreshLoginStatus()
                     }
+            } header: {
+                Text("Прочее")
+            } footer: {
+                if loginNeedsApproval {
+                    Text("Разреши EyeNeko в Системных настройках: Основные - Объекты входа.")
+                        .foregroundStyle(.orange)
+                }
             }
         }
         .formStyle(.grouped)
         .frame(width: 460, height: 640)
+        .onAppear {
+            refreshLoginStatus()
+        }
+    }
+
+    /// Показываем реальное состояние автозапуска, а не то, что нажали: система может не разрешить
+    private func refreshLoginStatus() {
+        let status = SMAppService.mainApp.status
+        let isOn = status == .enabled || status == .requiresApproval
+        if launchAtLogin != isOn {
+            launchAtLogin = isOn
+        }
+        loginNeedsApproval = status == .requiresApproval
     }
 }
 
@@ -108,6 +130,17 @@ struct DayScheduleRow: View {
     }
 
     var body: some View {
+        VStack(alignment: .leading, spacing: 4) {
+            row
+            if enabled && endHour <= startHour {
+                Text("Конец раньше начала - в этот день перерывов не будет")
+                    .font(.caption)
+                    .foregroundStyle(.orange)
+            }
+        }
+    }
+
+    private var row: some View {
         HStack {
             Toggle(Self.dayName(weekday), isOn: $enabled)
             Spacer()
