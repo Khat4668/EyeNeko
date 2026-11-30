@@ -142,8 +142,9 @@ final class BreakScheduler {
         }
 
         if !Prefs.isWithinSchedule(now) {
+            // Вне расписания счетчики обнуляются, чтобы утром день начался с чистого листа
             status = .offSchedule
-            presenter.hideWarning()
+            resetCounters()
             return
         }
 
