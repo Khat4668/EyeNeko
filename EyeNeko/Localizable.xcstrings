@@ -31,12 +31,12 @@
         }
       }
     },
-    "Blink": {
+    "Blinking": {
       "localizations": {
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Поморгай"
+            "value": "Моргание"
           }
         }
       }
@@ -46,7 +46,7 @@
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Часто и легко поморгай."
+            "value": "Часто и легко моргай."
           }
         }
       }
@@ -81,12 +81,22 @@
         }
       }
     },
-    "Close your eyes": {
+    "Close": {
       "localizations": {
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Закрой глаза"
+            "value": "Закрыть"
+          }
+        }
+      }
+    },
+    "Eyes closed": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Закрытые глаза"
           }
         }
       }
@@ -116,7 +126,7 @@
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "По диагонали"
+            "value": "Диагонали"
           }
         }
       }
@@ -301,22 +311,22 @@
         }
       }
     },
-    "Look at your fingertip near your nose, then at the farthest corner of the room. Switch back and forth.": {
+    "Look at your fingertip near your nose, then at the far corner of the room. Switch back and forth.": {
       "localizations": {
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Посмотри на кончик пальца у носа, потом на самый дальний угол комнаты. Меняй по очереди."
+            "value": "Смотри на кончик пальца у носа, потом в дальний угол комнаты. По очереди."
           }
         }
       }
     },
-    "Look up, then down. Keep your head still.": {
+    "Slowly look up, then down.": {
       "localizations": {
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Смотри вверх, потом вниз. Голова на месте."
+            "value": "Медленно смотри вверх, потом вниз."
           }
         }
       }
@@ -326,7 +336,7 @@
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Переводи взгляд из одного угла в другой."
+            "value": "Переводи взгляд из одного угла в противоположный."
           }
         }
       }
@@ -501,6 +511,16 @@
         }
       }
     },
+    "Short break soon": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Скоро короткий перерыв"
+          }
+        }
+      }
+    },
     "Short break now": {
       "localizations": {
         "ru": {
@@ -531,12 +551,12 @@
         }
       }
     },
-    "Slowly move your eyes left and right, following the cat. Keep your head still.": {
+    "Slowly move your eyes left and right.": {
       "localizations": {
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Медленно води глазами влево и вправо вслед за котиком. Голову не поворачивай."
+            "value": "Медленно води глазами влево и вправо."
           }
         }
       }
@@ -551,12 +571,12 @@
         }
       }
     },
-    "Squeeze": {
+    "Squeezing": {
       "localizations": {
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Зажмурься"
+            "value": "Зажмуривание"
           }
         }
       }
@@ -566,7 +586,7 @@
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Крепко зажмурься на пару секунд, потом открой глаза. Повтори."
+            "value": "Крепко зажмурься на пару секунд и открой глаза. Повтори."
           }
         }
       }

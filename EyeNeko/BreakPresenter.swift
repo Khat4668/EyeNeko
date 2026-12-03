@@ -222,18 +222,26 @@ final class BreakPresenter {
         }
     }
 
-    // MARK: - Предупреждение о длинном перерыве
+    // MARK: - Напоминание перед перерывом
 
-    func showWarning(canPostpone: Bool) {
+    func showWarning(kind: BreakKind, canPostpone: Bool) {
         hideWarning()
         let view = WarningView(
             scheduler: BreakScheduler.shared,
+            kind: kind,
             canPostpone: canPostpone,
             onPostpone: {
-                BreakScheduler.shared.postponeLongBreak()
+                if kind == .long {
+                    BreakScheduler.shared.postponeLongBreak()
+                } else {
+                    BreakScheduler.shared.postponeShortBreak()
+                }
             },
             onStartNow: {
-                BreakScheduler.shared.startNow(.long)
+                BreakScheduler.shared.startNow(kind)
+            },
+            onClose: {
+                BreakScheduler.shared.dismissWarning()
             }
         )
         let hosting = NSHostingView(rootView: view)
@@ -254,8 +262,10 @@ final class BreakPresenter {
         panel.isReleasedWhenClosed = false
         panel.becomesKeyOnlyIfNeeded = true
 
+        // У вью есть прозрачный запас под крестик, учитываем его, чтобы карточка стояла в 16 pt от края
         let frame = Self.screenWithMouse().visibleFrame
-        panel.setFrameOrigin(NSPoint(x: frame.maxX - size.width - 16, y: frame.maxY - size.height - 16))
+        let margin = 16 - WarningView.closeInset
+        panel.setFrameOrigin(NSPoint(x: frame.maxX - size.width - margin, y: frame.maxY - size.height - margin))
         panel.orderFrontRegardless()
         warningPanel = panel
     }

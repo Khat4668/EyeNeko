@@ -1,4 +1,5 @@
 import Foundation
+import AppKit
 import Observation
 
 enum BreakKind {
@@ -26,14 +27,29 @@ final class BreakScheduler {
     private(set) var pausedUntil: Date?
     private(set) var pausedForever = false
 
+    /// Строка статуса для меню. Отдельное хранимое свойство, а не вычисляемое:
+    /// меню смотрит только на нее, и SwiftUI пересобирает меню, лишь когда текст реально поменялся.
+    /// Иначе меню перестраивалось каждую секунду и подменю "Пауза" мигало.
+    private(set) var statusText = ""
+
+    /// Перерыв, который ждал конца созвона: после звонка даем минуту и показываем напоминание
+    private(set) var afterCallKind: BreakKind?
+    private(set) var afterCallCountdown: TimeInterval = 0
+
     let presenter = BreakPresenter()
 
     @ObservationIgnored private var lastTick = Date()
     @ObservationIgnored private var warningShown = false
     @ObservationIgnored private var tickTask: Task<Void, Never>?
+    @ObservationIgnored private var isMenuOpen = false
+    @ObservationIgnored private var menuObservers: [NSObjectProtocol] = []
+    @ObservationIgnored private var breakWaitedForCall = false
 
     /// Сколько секунд без действий считается "отошел" - таймеры встают на паузу
     private let idlePauseThreshold: TimeInterval = 120
+
+    /// Сколько ждем после созвона, прежде чем показать перерыв
+    private let afterCallGrace: TimeInterval = 60
 
     private init() {}
 
@@ -49,6 +65,23 @@ final class BreakScheduler {
         return max(0, Prefs.shortInterval - workedSinceShort)
     }
 
+    /// Сколько секунд показывать в напоминании в углу
+    var warningSeconds: TimeInterval {
+        if afterCallKind != nil {
+            return max(0, afterCallCountdown)
+        }
+        return secondsUntilLong
+    }
+
+    /// До длинного перерыва меньше, чем его отсрочка - короткий уже ни к чему.
+    /// Так после "Отложить длинный" короткий не влезает между ними.
+    private var isLongSoon: Bool {
+        if !Prefs.longEnabled {
+            return false
+        }
+        return Prefs.longInterval - workedSinceLong <= TimeInterval(Prefs.postponeMinutes * 60)
+    }
+
     func start() {
         guard tickTask == nil else {
             return
@@ -59,6 +92,8 @@ final class BreakScheduler {
         presenter.onBreakPostponed = { [weak self] kind in
             self?.breakPostponed(kind)
         }
+        observeMenuTracking()
+        refreshStatusText()
         lastTick = Date()
         tickTask = Task { [weak self] in
             while !Task.isCancelled {
@@ -80,6 +115,22 @@ final class BreakScheduler {
     func postponeLongBreak() {
         workedSinceLong = max(0, Prefs.longInterval - TimeInterval(Prefs.postponeMinutes * 60))
         warningShown = false
+        clearAfterCall()
+        presenter.hideWarning()
+        refreshStatusText()
+    }
+
+    /// "Отложить" на напоминании после созвона, когда ждал короткий перерыв
+    func postponeShortBreak() {
+        workedSinceShort = max(0, Prefs.shortInterval - TimeInterval(Prefs.shortPostponeMinutes * 60))
+        clearAfterCall()
+        presenter.hideWarning()
+        refreshStatusText()
+    }
+
+    /// Крестик на напоминании: прячем его, но warningShown не сбрасываем,
+    /// чтобы оно не появилось снова через секунду. Перерыв начнется по расписанию.
+    func dismissWarning() {
         presenter.hideWarning()
     }
 
@@ -108,6 +159,7 @@ final class BreakScheduler {
         pausedForever = false
         lastTick = Date()
         status = .working
+        refreshStatusText()
     }
 
     // MARK: - Логика
@@ -115,10 +167,15 @@ final class BreakScheduler {
     private func applyPause() {
         status = .paused
         warningShown = false
+        clearAfterCall()
         presenter.hideWarning()
+        refreshStatusText()
     }
 
     private func tick() {
+        defer {
+            refreshStatusText()
+        }
         let now = Date()
         let delta = now.timeIntervalSince(lastTick)
         lastTick = now
@@ -169,19 +226,54 @@ final class BreakScheduler {
         let step = min(delta, 5)
         workedSinceShort += step
         workedSinceLong += step
-        checkBreaks()
+        checkBreaks(step: step)
     }
 
-    private func checkBreaks() {
+    private func checkBreaks(step: TimeInterval) {
         let longDue = Prefs.longEnabled && workedSinceLong >= Prefs.longInterval
-        let shortDue = Prefs.shortEnabled && workedSinceShort >= Prefs.shortInterval
+        var shortDue = Prefs.shortEnabled && workedSinceShort >= Prefs.shortInterval
+        if shortDue && !longDue && isLongSoon {
+            // Длинный скоро, короткий пропускаем
+            workedSinceShort = 0
+            shortDue = false
+        }
         let warningDue = Prefs.longEnabled && Prefs.warningEnabled && !warningShown
             && Prefs.longInterval - workedSinceLong <= Prefs.warningLead
 
-        // Во время созвона перерыв ждет. Начнется сразу, как микрофон освободится
-        if (longDue || shortDue || warningDue) && Prefs.pauseDuringCalls && CallMonitor.isMicrophoneInUse() {
+        // Во время созвона перерыв ждет
+        if (longDue || shortDue || warningDue || afterCallKind != nil)
+            && Prefs.pauseDuringCalls && CallMonitor.isMicrophoneInUse() {
             status = .inCall
             presenter.hideWarning()
+            if longDue || shortDue || afterCallKind != nil {
+                breakWaitedForCall = true
+            }
+            clearAfterCall()
+            return
+        }
+
+        // Созвон закончился, а перерыв ждал. Не накрываем экран сразу:
+        // показываем напоминание в углу и даем минуту дописать
+        if breakWaitedForCall {
+            breakWaitedForCall = false
+            if longDue || shortDue {
+                let kind: BreakKind = longDue ? .long : .short
+                afterCallKind = kind
+                afterCallCountdown = afterCallGrace
+                presenter.showWarning(kind: kind, canPostpone: !Prefs.strictMode)
+                return
+            }
+        }
+        if afterCallKind == .short && longDue {
+            // Пока ждали после созвона короткий, подошло время длинного - показываем длинный
+            afterCallKind = .long
+            presenter.showWarning(kind: .long, canPostpone: !Prefs.strictMode)
+        }
+        if let kind = afterCallKind {
+            afterCallCountdown -= step
+            if afterCallCountdown <= 0 {
+                startBreak(kind)
+            }
             return
         }
 
@@ -193,22 +285,24 @@ final class BreakScheduler {
             }
             if Prefs.warningEnabled && !warningShown && untilLong <= Prefs.warningLead {
                 warningShown = true
-                presenter.showWarning(canPostpone: !Prefs.strictMode)
+                presenter.showWarning(kind: .long, canPostpone: !Prefs.strictMode)
             }
         }
 
-        if Prefs.shortEnabled && workedSinceShort >= Prefs.shortInterval {
-            // Длинный перерыв вот-вот, короткий уже не нужен
-            if Prefs.longEnabled && Prefs.longInterval - workedSinceLong < 60 {
-                workedSinceShort = 0
-                return
-            }
+        if shortDue {
             startBreak(.short)
         }
     }
 
+    private func clearAfterCall() {
+        afterCallKind = nil
+        afterCallCountdown = 0
+    }
+
     private func startBreak(_ kind: BreakKind) {
         warningShown = false
+        breakWaitedForCall = false
+        clearAfterCall()
         presenter.hideWarning()
         status = .onBreak
         presenter.show(kind)
@@ -240,12 +334,45 @@ final class BreakScheduler {
         workedSinceShort = 0
         workedSinceLong = 0
         warningShown = false
+        breakWaitedForCall = false
+        clearAfterCall()
         presenter.hideWarning()
     }
 
     // MARK: - Текст для меню
 
-    var statusText: String {
+    /// Пока меню открыто, текст не трогаем: любое изменение пересобирает меню и закрывает подменю.
+    /// Свежий текст подставится сразу, как меню закроется.
+    private func refreshStatusText() {
+        if isMenuOpen {
+            return
+        }
+        let text = makeStatusText()
+        if text != statusText {
+            statusText = text
+        }
+    }
+
+    /// Следим, открыто ли меню приложения. Уведомления приходят от всех меню приложения,
+    /// но у нас других и нет - только меню в строке меню.
+    private func observeMenuTracking() {
+        let center = NotificationCenter.default
+        // queue: .main - колбэк приходит на главном потоке, говорим об этом компилятору через assumeIsolated
+        let began = center.addObserver(forName: NSMenu.didBeginTrackingNotification, object: nil, queue: .main) { [weak self] _ in
+            MainActor.assumeIsolated {
+                self?.isMenuOpen = true
+            }
+        }
+        let ended = center.addObserver(forName: NSMenu.didEndTrackingNotification, object: nil, queue: .main) { [weak self] _ in
+            MainActor.assumeIsolated {
+                self?.isMenuOpen = false
+                self?.refreshStatusText()
+            }
+        }
+        menuObservers = [began, ended]
+    }
+
+    private func makeStatusText() -> String {
         switch status {
         case .paused:
             if let until = pausedUntil {

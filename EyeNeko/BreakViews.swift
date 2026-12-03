@@ -107,27 +107,64 @@ struct BreakCard: View {
     }
 }
 
-/// Предупреждение в углу экрана перед длинным перерывом
+/// Напоминание в углу экрана: перед длинным перерывом и после созвона перед любым.
+/// Крестик в левом верхнем углу, как у системных уведомлений macOS.
+/// Закрытие только прячет напоминание, сам перерыв начнется по расписанию.
 struct WarningView: View {
     let scheduler: BreakScheduler
+    let kind: BreakKind
     let canPostpone: Bool
     let onPostpone: () -> Void
     let onStartNow: () -> Void
+    let onClose: () -> Void
+
+    private var postponeMinutes: Int {
+        return kind == .long ? Prefs.postponeMinutes : Prefs.shortPostponeMinutes
+    }
+
+    /// Запас вокруг карточки, чтобы крестик мог выступать за ее угол
+    static let closeInset: CGFloat = 8
 
     var body: some View {
+        card
+            .overlay(alignment: .topLeading) {
+                Button(action: onClose) {
+                    Image(systemName: "xmark")
+                        .font(.system(size: 8, weight: .bold))
+                        .foregroundStyle(.secondary)
+                        .frame(width: 18, height: 18)
+                        .background(.regularMaterial, in: Circle())
+                        .overlay(Circle().strokeBorder(Color.primary.opacity(0.15), lineWidth: 0.5))
+                        .contentShape(Circle())
+                }
+                .buttonStyle(.plain)
+                .help("Close")
+                .accessibilityLabel("Close")
+                .offset(x: -Self.closeInset, y: -Self.closeInset)
+            }
+            .padding(Self.closeInset)
+    }
+
+    private var card: some View {
         HStack(spacing: 12) {
             CatView(motion: .leftRight)
                 .frame(width: 60, height: 60)
 
             VStack(alignment: .leading, spacing: 6) {
-                Text("Long break soon")
-                    .font(.headline)
-                Text("In \(Int(scheduler.secondsUntilLong)) sec")
+                // Через if, а не тернарник: тернарник из строк дает String, и перевод бы не подхватился
+                if kind == .long {
+                    Text("Long break soon")
+                        .font(.headline)
+                } else {
+                    Text("Short break soon")
+                        .font(.headline)
+                }
+                Text("In \(Int(scheduler.warningSeconds)) sec")
                     .monospacedDigit()
                     .foregroundStyle(.secondary)
                 HStack {
                     if canPostpone {
-                        Button("Postpone \(Prefs.postponeMinutes) min", action: onPostpone)
+                        Button("Postpone \(postponeMinutes) min", action: onPostpone)
                     }
                     Button("Start now", action: onStartNow)
                 }
