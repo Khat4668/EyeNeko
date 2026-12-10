@@ -12,6 +12,9 @@ final class BreakSession {
     let canPostpone: Bool
     let postponeMinutes: Int
     var remaining: TimeInterval
+    /// Когда перерыв закончится. Остаток считаем от него, а не вычитаем по секунде:
+    /// если Мак уснет во время перерыва, после пробуждения отсчет не продолжится с места, где застыл
+    let endDate: Date
 
     init(kind: BreakKind, exercise: Exercise, total: TimeInterval, canSkip: Bool, canPostpone: Bool, postponeMinutes: Int) {
         self.kind = kind
@@ -21,6 +24,12 @@ final class BreakSession {
         self.canPostpone = canPostpone
         self.postponeMinutes = postponeMinutes
         self.remaining = total
+        self.endDate = Date().addingTimeInterval(total)
+    }
+
+    /// Пересчитывает остаток по часам
+    func updateRemaining() {
+        remaining = max(0, endDate.timeIntervalSinceNow.rounded(.up))
     }
 }
 
@@ -87,7 +96,7 @@ final class BreakPresenter {
                 guard let self, let current = self.session else {
                     return
                 }
-                current.remaining -= 1
+                current.updateRemaining()
                 self.keepOnTop()
                 if current.remaining <= 0 {
                     self.finish(completed: true)

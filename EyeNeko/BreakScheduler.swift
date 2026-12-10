@@ -13,6 +13,7 @@ enum SchedulerStatus {
     case offSchedule
     case away
     case inCall
+    case watchingVideo
     case onBreak
 }
 
@@ -32,7 +33,7 @@ final class BreakScheduler {
     /// Иначе меню перестраивалось каждую секунду и подменю "Пауза" мигало.
     private(set) var statusText = ""
 
-    /// Перерыв, который ждал конца созвона: после звонка даем минуту и показываем напоминание
+    /// Перерыв, который ждал конца созвона или видео: после них даем минуту и показываем напоминание
     private(set) var afterCallKind: BreakKind?
     private(set) var afterCallCountdown: TimeInterval = 0
 
@@ -43,12 +44,14 @@ final class BreakScheduler {
     @ObservationIgnored private var tickTask: Task<Void, Never>?
     @ObservationIgnored private var isMenuOpen = false
     @ObservationIgnored private var menuObservers: [NSObjectProtocol] = []
-    @ObservationIgnored private var breakWaitedForCall = false
+    @ObservationIgnored private var sleepObservers: [NSObjectProtocol] = []
+    @ObservationIgnored private var sleepStartedAt: Date?
+    @ObservationIgnored private var breakWaited = false
 
     /// Сколько секунд без действий считается "отошел" - таймеры встают на паузу
     private let idlePauseThreshold: TimeInterval = 120
 
-    /// Сколько ждем после созвона, прежде чем показать перерыв
+    /// Сколько ждем после созвона или видео, прежде чем показать перерыв
     private let afterCallGrace: TimeInterval = 60
 
     private init() {}
@@ -93,6 +96,7 @@ final class BreakScheduler {
             self?.breakPostponed(kind)
         }
         observeMenuTracking()
+        observeSleep()
         refreshStatusText()
         lastTick = Date()
         tickTask = Task { [weak self] in
@@ -120,7 +124,7 @@ final class BreakScheduler {
         refreshStatusText()
     }
 
-    /// "Отложить" на напоминании после созвона, когда ждал короткий перерыв
+    /// "Отложить" на напоминании после созвона или видео, когда ждал короткий перерыв
     func postponeShortBreak() {
         workedSinceShort = max(0, Prefs.shortInterval - TimeInterval(Prefs.shortPostponeMinutes * 60))
         clearAfterCall()
@@ -185,7 +189,8 @@ final class BreakScheduler {
             return
         }
 
-        // Между тиками прошло много времени - Мак спал. Если долго, это и есть перерыв
+        // Запасной вариант на случай, если уведомление о пробуждении не пришло:
+        // между тиками прошло много времени - Мак спал. Если долго, это и есть перерыв
         if delta > 30 && delta >= Prefs.idleReset {
             resetCounters()
         }
@@ -240,22 +245,22 @@ final class BreakScheduler {
         let warningDue = Prefs.longEnabled && Prefs.warningEnabled && !warningShown
             && Prefs.longInterval - workedSinceLong <= Prefs.warningLead
 
-        // Во время созвона перерыв ждет
-        if (longDue || shortDue || warningDue || afterCallKind != nil)
-            && Prefs.pauseDuringCalls && CallMonitor.isMicrophoneInUse() {
-            status = .inCall
+        // Во время созвона или видео перерыв ждет.
+        // Систему спрашиваем, только когда перерыв уже подошел, а не каждую секунду
+        if longDue || shortDue || warningDue || afterCallKind != nil, let reason = busyReason() {
+            status = reason
             presenter.hideWarning()
             if longDue || shortDue || afterCallKind != nil {
-                breakWaitedForCall = true
+                breakWaited = true
             }
             clearAfterCall()
             return
         }
 
-        // Созвон закончился, а перерыв ждал. Не накрываем экран сразу:
+        // Созвон или видео закончились, а перерыв ждал. Не накрываем экран сразу:
         // показываем напоминание в углу и даем минуту дописать
-        if breakWaitedForCall {
-            breakWaitedForCall = false
+        if breakWaited {
+            breakWaited = false
             if longDue || shortDue {
                 let kind: BreakKind = longDue ? .long : .short
                 afterCallKind = kind
@@ -265,7 +270,7 @@ final class BreakScheduler {
             }
         }
         if afterCallKind == .short && longDue {
-            // Пока ждали после созвона короткий, подошло время длинного - показываем длинный
+            // Пока ждали короткий, подошло время длинного - показываем длинный
             afterCallKind = .long
             presenter.showWarning(kind: .long, canPostpone: !Prefs.strictMode)
         }
@@ -294,6 +299,17 @@ final class BreakScheduler {
         }
     }
 
+    /// Почему перерыв сейчас не начинать: созвон или видео. nil - можно начинать
+    private func busyReason() -> SchedulerStatus? {
+        if Prefs.pauseDuringCalls && CallMonitor.isMicrophoneInUse() {
+            return .inCall
+        }
+        if Prefs.pauseDuringVideo && IdleMonitor.isSomeoneKeepingDisplayAwake() {
+            return .watchingVideo
+        }
+        return nil
+    }
+
     private func clearAfterCall() {
         afterCallKind = nil
         afterCallCountdown = 0
@@ -301,7 +317,7 @@ final class BreakScheduler {
 
     private func startBreak(_ kind: BreakKind) {
         warningShown = false
-        breakWaitedForCall = false
+        breakWaited = false
         clearAfterCall()
         presenter.hideWarning()
         status = .onBreak
@@ -334,9 +350,50 @@ final class BreakScheduler {
         workedSinceShort = 0
         workedSinceLong = 0
         warningShown = false
-        breakWaitedForCall = false
+        breakWaited = false
         clearAfterCall()
         presenter.hideWarning()
+    }
+
+    // MARK: - Сон Мака
+
+    /// Следим за сном Мака. Пока он спит, приложение не работает,
+    /// поэтому после пробуждения смотрим, сколько он проспал, и засчитываем это как перерыв
+    private func observeSleep() {
+        let center = NSWorkspace.shared.notificationCenter
+        let willSleep = center.addObserver(forName: NSWorkspace.willSleepNotification, object: nil, queue: .main) { [weak self] _ in
+            MainActor.assumeIsolated {
+                self?.sleepStartedAt = Date()
+            }
+        }
+        let didWake = center.addObserver(forName: NSWorkspace.didWakeNotification, object: nil, queue: .main) { [weak self] _ in
+            MainActor.assumeIsolated {
+                self?.handleWake()
+            }
+        }
+        sleepObservers = [willSleep, didWake]
+    }
+
+    private func handleWake() {
+        guard let started = sleepStartedAt else {
+            return
+        }
+        sleepStartedAt = nil
+        lastTick = Date()
+
+        // Если Мак уснул посреди перерыва, перерыв сам закончится на следующем тике - его отсчет идет по часам
+        if presenter.isShowingBreak {
+            return
+        }
+        let slept = Date().timeIntervalSince(started)
+        if slept >= Prefs.idleReset {
+            // Проспал дольше порога - это длинный перерыв
+            resetCounters()
+        } else if slept >= Prefs.shortDuration {
+            // Проспал дольше короткого перерыва - короткий уже был
+            workedSinceShort = 0
+        }
+        refreshStatusText()
     }
 
     // MARK: - Текст для меню
@@ -389,6 +446,8 @@ final class BreakScheduler {
             return String(localized: "You're away, timer paused")
         case .inCall:
             return String(localized: "On a call, the break will wait")
+        case .watchingVideo:
+            return String(localized: "Watching a video, the break will wait")
         case .onBreak:
             return String(localized: "On a break")
         case .working:

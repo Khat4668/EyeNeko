@@ -20,6 +20,7 @@ struct SettingsView: View {
     @AppStorage(PrefKey.idleResetMinutes) private var idleResetMinutes = 15
     @AppStorage(PrefKey.respectVideo) private var respectVideo = true
     @AppStorage(PrefKey.pauseDuringCalls) private var pauseDuringCalls = true
+    @AppStorage(PrefKey.pauseDuringVideo) private var pauseDuringVideo = true
     @AppStorage(PrefKey.soundEnabled) private var soundEnabled = true
 
     @State private var launchAtLogin = SMAppService.mainApp.status == .enabled
@@ -61,8 +62,9 @@ struct SettingsView: View {
 
             Section {
                 Toggle("Don't start a break during a call", isOn: $pauseDuringCalls)
+                Toggle("Don't start a break during a video", isOn: $pauseDuringVideo)
             } footer: {
-                Text("While an app is using the microphone, the break waits and starts after the call.")
+                Text("The break waits while an app is using the microphone or a video is playing, and starts a minute after it ends.")
             }
 
             Section {

@@ -21,7 +21,8 @@ A small macOS menu bar app that reminds you to rest your eyes. Inspired by EyeLe
 - Heads-up before a long break, with an option to postpone
 - Strict mode: breaks can't be skipped or postponed
 - Idle detection: if you're away from the keyboard for 15 minutes, that counts as a long break. Video and calls don't count as being away
-- Doesn't interrupt calls: while an app uses the microphone, the break waits until the call ends
+- Doesn't interrupt calls and videos: while an app uses the microphone or a video is playing, the break waits until it ends
+- Sleep counts as rest: if your Mac sleeps long enough, the timers start over
 - Weekly schedule: choose days and hours when EyeNeko is active
 - Quick pause from the menu: 1 hour, 3 hours, until tomorrow, or until you turn it back on
 - Launch at login

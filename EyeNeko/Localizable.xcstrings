@@ -141,6 +141,16 @@
         }
       }
     },
+    "Don't start a break during a video": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Не начинать перерыв во время видео"
+          }
+        }
+      }
+    },
     "Draw big circles with your eyes.": {
       "localizations": {
         "ru": {
@@ -711,12 +721,12 @@
         }
       }
     },
-    "While an app is using the microphone, the break waits and starts after the call.": {
+    "The break waits while an app is using the microphone or a video is playing, and starts a minute after it ends.": {
       "localizations": {
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Пока какое-то приложение использует микрофон, перерыв ждет и начнется после звонка."
+            "value": "Пока какое-то приложение использует микрофон или идет видео, перерыв ждет и начнется через минуту после них."
           }
         }
       }
@@ -756,6 +766,16 @@
     },
     "-": {
       "shouldTranslate": false
+    },
+    "Watching a video, the break will wait": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Видео, перерыв подождет"
+          }
+        }
+      }
     }
   },
   "version": "1.0"
